@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://download.meizu.com https://meizu-m8-reboot.yinsenwang.chatgpt.site; object-src 'none'"
+    />
+    <meta
+      name="description"
+      content="重新认识 2009 年的魅族 M8。用 WebAssembly 在浏览器中运行原版系统。"
+    />
+    <meta name="theme-color" content="#08090b" />
+    <title>魅族 M8 · 再次点亮</title>
+    <link rel="stylesheet" href="product.css" />
+    <link rel="stylesheet" href="cinema.css" />
+    <link rel="stylesheet" href="museum.css" />
+    <script type="module" src="product.mjs"></script>
+    <script type="module" src="core/ui.mjs"></script>
+    <script type="module" src="online.mjs"></script>
+    <script type="module" src="museum.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#experience">跳转到模拟器</a>
+    <header class="site-head">
+      <nav aria-label="站点导航">
+        <a class="wordmark" href="#top">MEIZU</a><a href="#story">历史</a
+        ><a href="#design">真机档案</a><a href="#apps">原生应用</a
+        ><a href="#experience">原版系统</a>
+      </nav>
+    </header>
+    <div class="notice">
+      2009 年的魅族 M8，现在可以在浏览器里运行。<a href="#experience"
+        >体验原版系统 <span aria-hidden="true">›</span></a
+      >
+    </div>
+    <nav class="localnav" aria-label="快捷导航">
+      <div class="nav-inner">
+        <a class="brand" href="#top">魅族 M8</a>
+        <div class="navlinks">
+          <a class="pill ghost small" href="#highlights">探索</a
+          ><a
+            class="pill primary small"
+            id="navExperience"
+            data-start-m8
+            href="#experience"
+            >体验</a
+          >
+        </div>
+      </div>
+    </nav>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="set" aria-hidden="true">
+          <div class="ceiling"></div>
+          <div class="source-light"></div>
+          <div class="shaft"></div>
+          <div class="floor-light"></div>
+          <div class="floor-shadow"></div>
+        </div>
+        <figure
+          class="hero-m8"
+          aria-label="按 M8 外形绘制的正面图，显示原版系统的桌面截图"
+        >
+          <img
+            class="chassis"
+            src="media/archive/m8-front.webp"
+            width="800"
+            height="1460"
+            fetchpriority="high"
+            alt=""
+          /><img class="hero-lcd" src="media/lcd.png" alt="原版 M8 桌面" />
+        </figure>
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p>魅族 M8 · 2009</p>
+            <h1 id="hero-title">触摸时代的<br />中国答案。</h1>
+          </div>
+          <div class="hero-cta">
+            <div>
+              <strong>把 2009 年的 M8 再点亮。</strong
+              ><span
+                ><a class="app-jump" href="#apps">先看原生应用</a
+                >，或启动原版固件。</span
+              >
+            </div>
+            <a class="pill primary" data-start-m8 href="#experience">体验</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlights" id="highlights" aria-labelledby="hl-title">
+        <div class="section-wrap highlight-title">
+          <h2 id="hl-title">先睹为快。</h2>
+          <a href="#design">探索机身设计 <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="rail" id="rail" tabindex="0" aria-label="亮点横向浏览">
+          <article class="feature feature-display">
+            <img
+              class="display-render photo-panel"
+              src="media/archive/m8-2008.webp"
+              alt="2008 年拍摄的魅族 M8 黑色机身和绿色锁屏"
+            />
+            <div class="feature-copy">
+              <h3>不只是打电话。<br />用手指直接操作的掌上电脑。</h3>
+            </div>
+          </article>
+          <article class="feature feature-apps">
+            <div class="record" aria-hidden="true"><i></i></div>
+            <div class="feature-copy">
+              <h3>从一键点亮，到一曲入耳。<br />自己的音乐，自己的界面。</h3>
+            </div>
+          </article>
+          <article class="feature feature-live">
+            <div class="desktop-shot">
+              <img
+                loading="lazy"
+                src="media/lcd.png"
+                alt="原版 MiniOneShell 桌面，截图来自模拟器"
+              />
+            </div>
+            <div class="feature-copy">
+              <h3>不是一张截图。<br />是原版 M8，真的在运行。</h3>
+            </div>
+          </article>
+        </div>
+        <div class="rail-tools">
+          <div
+            id="railDots"
+            class="rail-dots"
+            role="group"
+            aria-label="选择亮点"
+          >
+            <button aria-label="第 1 张：屏幕" aria-current="true"></button
+            ><button aria-label="第 2 张：音乐"></button
+            ><button aria-label="第 3 张：原版系统"></button>
+          </div>
+          <button id="railPlay" type="button" aria-label="暂停自动轮播">
+            <span aria-hidden="true">Ⅱ</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="manifesto museum-story"
+        id="story"
+        aria-labelledby="manifesto-title"
+      >
+        <div class="section-wrap">
+          <p class="manifesto-label">珠海，2009 年 2 月。</p>
+          <h2 id="manifesto-title">播放器之后，<br />他们做了一台手机。</h2>
+          <p class="manifesto-copy">
+            iPhone 已经示范了全触屏手机可以是什么样。M8
+            没有发明电容屏，也不避讳那个时代的影响。它的开创性是：一家靠音乐播放器起家的中国公司，愿意把<strong>音乐、触摸交互、中文输入和自己的桌面</strong>做成一台能在国内实际买到的手机。
+          </p>
+          <div class="manifesto-spec" aria-label="M8 的三组数字">
+            <div><strong>2009.02</strong><span>中国大陆正式上市</span></div>
+            <div>
+              <strong>480 × 720</strong><span>3.4 英寸电容屏的原生像素</span>
+            </div>
+            <div><strong>¥2,380</strong><span>8 GB 版首发建议零售价</span></div>
+          </div>
+        </div>
+        <div class="chapters section-wrap">
+          <article>
+            <span>01 / 硬件</span>
+            <h3>分辨率是体验，<br />也是工程账。</h3>
+            <p>
+              34.56 万个像素，是初代 iPhone 320 × 480 的 2.25
+              倍。细字和封面占了便宜，翻通讯录和曲库时，绘制的工作量也一起涨。围绕
+              M8 的早期研发问答已经谈过这一取舍。
+            </p>
+            <a href="https://article.pchome.net/content-572785-all.html"
+              >研发问答</a
+            >
+          </article>
+          <article>
+            <span>02 / 系统</span>
+            <h3>底层是 WinCE，<br />看到的是 M8。</h3>
+            <p>
+              Windows CE
+              提供底层，魅族把锁屏、应用桌面、触控列表和媒体播放器做成一套一致的界面。它不是从零写操作系统，也不是给旧桌面换个皮肤。
+            </p>
+            <a
+              href="https://www.engadget.com/2009-03-27-meizu-m8-unboxing-and-hands-on.html"
+              >2009 年的上手记录</a
+            >
+          </article>
+          <article>
+            <span>03 / 社区</span>
+            <h3>手机交到用户手里，<br />产品仍在更新。</h3>
+            <p>
+              2009
+              年的用户手册已经把官方论坛、技巧分享和软件升级写进了开篇。后来的
+              0.9.9.23 固件今天仍可从 Flyme 下载，也是这个复原实验的起点。
+            </p>
+            <a href="https://www.flyme.cn/firmwarelist-1.html">官方固件档案</a>
+          </article>
+        </div>
+        <div class="story-note section-wrap">
+          它也不是无所不能：首发国行版的 Wi‑Fi
+          情况与工程机、后续版本不同。本文不把它说成“全球第一”，而是把它放回
+          2009 年，看一家国产厂商怎样把全触屏手机真正做出来。<a
+            href="https://tech.sina.com.cn/mobile/n/2009-09-25/11043468353.shtml"
+            >同期版本记录</a
+          >
+        </div>
+      </section>
+      <section id="design" class="archive-shelf" aria-labelledby="design-title">
+        <div class="section-wrap shelf-head">
+          <div>
+            <p class="museum-kicker">实机档案</p>
+            <h2 id="design-title">看这台 M8 本身。</h2>
+          </div>
+          <p>
+            三处辨认线索：圆润的黑色边框、额头上的三个小开口、屏幕下方印着魅族标识的椭圆键。
+          </p>
+        </div>
+        <div class="section-wrap archive-grid">
+          <figure>
+            <img
+              src="media/archive/m8-2008.webp"
+              alt="木桌上的黑色 M8，屏幕是绿色锁屏，屏幕下方可见椭圆键"
+              loading="lazy"
+              width="1600"
+              height="1066"
+            />
+            <figcaption>
+              <strong>锁屏与黑色边框</strong
+              ><span
+                >2008 年 11 月 30 日 ·
+                <a href="https://commons.wikimedia.org/wiki/File:Meizu_M8.jpg"
+                  >bfishadow</a
+                >
+                ·
+                <a href="https://creativecommons.org/licenses/by/2.0/"
+                  >CC BY 2.0</a
+                >
+                · 缩放转码</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="media/archive/m8-2009.webp"
+              alt="从正面拍摄的魅族 M8 真机，浏览器中打开了 Wikipedia 首页"
+              loading="lazy"
+              width="900"
+              height="1200"
+            />
+            <figcaption>
+              <strong>把完整网页放进手机</strong
+              ><span
+                >2009 年 3 月 26 日 ·
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Meizu_m8_wikipedia.jpg"
+                  >Crimson05</a
+                >
+                · 公有领域 · 转码</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+        <div class="section-wrap gallery-heading">
+          <p class="museum-kicker">M8 镜头里的 2009 年</p>
+          <h3>老闵行，与一台刚上市的手机。</h3>
+        </div>
+        <div class="section-wrap archive-grid m8-photo-samples">
+          <figure>
+            <img
+              src="media/archive/shanghai-bridge-2009.webp"
+              alt="2009 年上海老闵行，魅族 M8 拍下的建设中的闵浦二桥"
+              loading="lazy"
+              width="1440"
+              height="1080"
+            />
+            <figcaption>
+              <strong>建设中的闵浦二桥</strong
+              ><span
+                >2009 年 6 月 5 日 · 魅族 M8 拍摄 ·
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Minpu_II_Bridge.jpg"
+                  >Camphora</a
+                >
+                ·
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  >CC BY-SA 4.0</a
+                >
+                · 缩放转码</span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="media/archive/shanghai-station-2009.webp"
+              alt="2009 年上海地铁莘庄站，魅族 M8 拍摄"
+              loading="lazy"
+              width="1024"
+              height="768"
+            />
+            <figcaption>
+              <strong>上海地铁莘庄站</strong
+              ><span
+                >2009 年 7 月 9 日 · 魅族 M8 拍摄 ·
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Xinzhuang_Station_2.jpg"
+                  >Camphora</a
+                >
+                · 公有领域 · 转码</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+        <div class="section-wrap note-line">
+          首屏与体验台机身底图：<a
+            href="https://commons.wikimedia.org/wiki/File:Meizu_M8.png"
+            >Ut tbkbob</a
+          >，<a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            >CC BY-SA 4.0</a
+          >，缩放转码。其上叠加原版固件实际输出的画面。
+        </div>
+      </section>
+      <section class="museum-apps" id="apps" aria-labelledby="apps-title">
+        <div class="section-wrap shelf-head">
+          <div>
+            <p class="museum-kicker">原生应用</p>
+            <h2 id="apps-title">一台手机，十几种用法。</h2>
+          </div>
+          <p>
+            依照 2009 年版 M8 用户手册，15
+            个内置功能逐一介绍，另外补上本次复原固件桌面可见的两个入口。这里可以立即浏览，不用先下载固件。插图是功能图解，不冒充原机截图。<a
+              href="https://manualzz.com/doc/6135356/meizu-m8-%E6%99%BA%E8%83%BD%E6%89%8B%E6%9C%BA%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C"
+              >2009 年版用户手册</a
+            >
+          </p>
+        </div>
+        <div class="section-wrap">
+          <nav class="app-index" aria-label="跳转到原生应用">
+            <a href="#app-music">音乐</a><a href="#app-video">视频</a
+            ><a href="#app-photos">照片</a><a href="#app-camera">拍摄</a
+            ><a href="#app-web">互联网</a><a href="#app-mail">邮件</a
+            ><a href="#app-phone">电话</a><a href="#app-messages">信息</a
+            ><a href="#app-calendar">日历</a><a href="#app-files">文档</a
+            ><a href="#app-reader">电子书</a><a href="#app-notes">便笺</a
+            ><a href="#app-clock">时钟</a><a href="#app-settings">设置</a
+            ><a href="#app-calculator">计算器</a
+            ><a href="#app-software">软件中心</a><a href="#app-qq">QQ</a>
+          </nav>
+          <div class="archive-app-preview">
+            <img
+              src="media/lcd.png"
+              width="480"
+              height="720"
+              alt="原版 M8 固件 V0.9.9.23 的 MiniOneShell 桌面截图"
+              loading="lazy"
+            />
+            <div>
+              <p class="museum-kicker">固件实拍</p>
+              <h3>先看看当年的桌面。</h3>
+              <p>
+                这是复原实验实际截取的原版桌面。下面按 2009
+                年的原版用户手册梳理应用；模拟器使用稍晚的官方固件，个别图标和排列会有差异。
+              </p>
+              <a class="pill ghost" href="#experience">到体验台</a>
+            </div>
+          </div>
+          <div class="app-grid">
+            <article class="appcard" id="app-music" data-app="music">
+              <figure>
+                <img
+                  src="media/apps/music.svg"
+                  alt="音乐功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">音乐</p>
+                <h3>把 MP3 的习惯带进手机</h3>
+                <p>
+                  按专辑和艺人浏览曲库；播放时横向切换封面、同步歌词和频谱等视图。它不是电话菜单里的附加播放器，而是魅族原来最熟悉的使用场景。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-video" data-app="video">
+              <figure>
+                <img
+                  src="media/apps/video.svg"
+                  alt="视频功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">视频</p>
+                <h3>把播放器翻过来</h3>
+                <p>
+                  单独的视频列表和播放页，能拖动进度并选择画面比例；与听歌不同，横屏观看是这个应用的中心。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-photos" data-app="photos">
+              <figure>
+                <img
+                  src="media/apps/photos.svg"
+                  alt="照片功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">照片</p>
+                <h3>一块让手指靠近照片的屏</h3>
+                <p>
+                  用手势放大细节，也可以连续查看和播放幻灯片。照片不只是文件名，而是可以在屏幕上直接操作的内容。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-camera" data-app="camera">
+              <figure>
+                <img
+                  src="media/apps/camera.svg"
+                  alt="拍摄功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">拍摄</p>
+                <h3>从拍完到发出去</h3>
+                <p>
+                  320
+                  万像素自动对焦摄像头拍摄的照片可以马上浏览，并从手机上发邮件或彩信；不再一定要回电脑处理。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-web" data-app="web">
+              <figure>
+                <img
+                  src="media/archive/m8-2009.webp"
+                  alt="互联网功能展示"
+                  class="app-photo"
+                  loading="lazy"
+                />
+                <figcaption>同期实拍 · Crimson05 · 公有领域</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">互联网</p>
+                <h3>用手指读完整的网页</h3>
+                <p>
+                  通过触控浏览和放大网页。这个复原实验的原版 Opera
+                  只能访问离线示范页，不代表旧手机能直接兼容今天的互联网。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-mail" data-app="mail">
+              <figure>
+                <img
+                  src="media/apps/mail.svg"
+                  alt="邮件功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">邮件</p>
+                <h3>口袋里的 POP3</h3>
+                <p>
+                  手册明确写了标准
+                  POP3，邮件可带文字、图片和其他附件。不只是能收通知，而是试着把基本通信做完整。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-phone" data-app="phone">
+              <figure>
+                <img
+                  src="media/apps/phone.svg"
+                  alt="电话功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">电话</p>
+                <h3>联系人也是触控界面</h3>
+                <p>
+                  拨号盘、联系人和通话记录是独立入口。电话号码没有变，找人和处理通话的方式开始从按键菜单转到屏幕。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-messages" data-app="messages">
+              <figure>
+                <img
+                  src="media/apps/messages.svg"
+                  alt="信息功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">信息</p>
+                <h3>一眼回看和某个人的对话</h3>
+                <p>
+                  原机把与某人的往来记录集中显示，既处理短信，也能发送彩信。从逐条翻短信到按人看消息，是一个很日常的变化。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-calendar" data-app="calendar">
+              <figure>
+                <img
+                  src="media/apps/calendar.svg"
+                  alt="日历功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">日历</p>
+                <h3>一天不只停在月视图</h3>
+                <p>
+                  在月历中选择日期，进入当天安排并写入事项。手机从看日期的工具变成随身记约定的地方。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-files" data-app="files">
+              <figure>
+                <img
+                  src="media/apps/files.svg"
+                  alt="文档功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">文档</p>
+                <h3>手机里面真有一套文件</h3>
+                <p>
+                  从电脑拷入的内容可以用文件管理器整理和浏览，还可以建立加密文件夹。它仍保留了播放器时代可见的文件目录。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-reader" data-app="reader">
+              <figure>
+                <img
+                  src="media/apps/reader.svg"
+                  alt="电子书功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">电子书</p>
+                <h3>从曲库到口袋书架</h3>
+                <p>
+                  能直接阅读
+                  TXT、设书签、全屏阅读，并选择旋转方向。不是今天的在线书城，而是让自己的文本随手可读。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-notes" data-app="notes">
+              <figure>
+                <img
+                  src="media/apps/notes.svg"
+                  alt="便笺功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">便笺</p>
+                <h3>不用先想存在哪个文件夹</h3>
+                <p>
+                  随手输入一条记录，再从便笺列表打开。中文软键盘、候选词和编辑体验，贯穿了这些日常的小工具。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-clock" data-app="clock">
+              <figure>
+                <img
+                  src="media/apps/clock.svg"
+                  alt="时钟功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">时钟</p>
+                <h3>早晨、异地与计时</h3>
+                <p>
+                  世界时钟、多个闹钟、秒表和倒计时，集合了四种经常中断又恢复的短操作。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-settings" data-app="settings">
+              <figure>
+                <img
+                  src="media/archive/m8-settings-real.webp"
+                  alt="原版固件设置界面，显示飞行模式、无线网络、蓝牙等设置"
+                  class="app-photo"
+                  loading="lazy"
+                />
+                <figcaption>原版固件截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">设置</p>
+                <h3>把这台手机调成自己的</h3>
+                <p>
+                  墙纸、铃声、亮度、自动锁定和安全密码都可以调整。把屏幕作为主要入口，也必须把管理体验放进同一套触控语言。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-calculator" data-app="calculator">
+              <figure>
+                <img
+                  src="media/apps/calculator.svg"
+                  alt="计算器功能展示"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">计算器</p>
+                <h3>熟悉的按键，留在屏幕上</h3>
+                <p>
+                  加减乘除和常用运算，保留实体计算器的熟悉布局，把真实桌面上的工具装进手机。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-software" data-app="software">
+              <figure>
+                <img
+                  src="media/apps/software.svg"
+                  alt="软件中心功能图解"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">软件中心 · 后期固件</p>
+                <h3>买到手机之后，还有应用入口。</h3>
+                <p>
+                  本次复原的原版桌面里能看到软件中心。它说明这版固件不只给你一组固定工具，也给了软件分发一个专门位置；目前没有复原旧后台或下载服务。
+                </p>
+              </div>
+            </article>
+            <article class="appcard" id="app-qq" data-app="qq">
+              <figure>
+                <img
+                  src="media/apps/qq.svg"
+                  alt="QQ 即时聊天功能图解"
+                  width="438"
+                  height="278"
+                  loading="lazy"
+                />
+                <figcaption>功能图解 · 非原机截图</figcaption>
+              </figure>
+              <div>
+                <p class="museum-kicker">QQ · 后期固件</p>
+                <h3>把熟悉的聊天对象带出电脑。</h3>
+                <p>
+                  这版固件桌面显示了 QQ 入口。QQ
+                  不属于魅族自研的系统应用，但它提醒我们，当年的智能手机要面对的是已经在用电脑聊天的一群人。本实验没有接入账号登录或真实
+                  QQ 服务。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
+        class="specs section-wrap"
+        id="specs"
+        aria-labelledby="spec-title"
+      >
+        <div class="section-intro reveal">
+          <span class="eyebrow">原机规格</span>
+          <h2 id="spec-title">记住这些数字。</h2>
+        </div>
+        <div class="spec-grid reveal">
+          <div>
+            <strong>3.4<span>″</span></strong>
+            <p>电容触控屏</p>
+          </div>
+          <div>
+            <strong>256<span> MB</span></strong>
+            <p>运行内存</p>
+          </div>
+          <div>
+            <strong>ARM<span>11</span></strong>
+            <p>三星 S3C6410</p>
+          </div>
+          <div>
+            <strong>CE <span>6.0</span></strong>
+            <p>原版系统内核</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="experience"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-wrap">
+          <div class="section-intro">
+            <span class="eyebrow">浏览器体验</span>
+            <h2 id="experience-title" tabindex="-1">现在，点亮它。</h2>
+            <p>不播放录像，不重绘桌面。让原版固件在你的浏览器里跑起来。</p>
+          </div>
+          <section class="lab-grid" id="layout" aria-label="魅族 M8 模拟器">
+            <div class="device m8-chassis">
+              <img
+                src="media/archive/m8-front.webp"
+                alt=""
+                width="800"
+                height="1460"
+                loading="lazy"
+              /><canvas
+                id="screen"
+                width="480"
+                height="720"
+                aria-label="魅族 M8 LCD 原生画面"
+              ></canvas>
+              <div id="waiting">等待原版屏幕输出</div>
+              <button
+                id="device-home"
+                class="m8-home-key"
+                type="button"
+                aria-label="M8 机身 M 键（Home）：返回桌面"
+                title="短按 M8 机身 M 键（Home）"
+                disabled
+              ></button>
+            </div>
+            <div class="card">
+              <div class="sectionLabel">本机文件，不上传</div>
+              <h2>本地体验台</h2>
+              <p>
+                固件由魅族官方网站直接下载到浏览器。首次要下载约 76
+                MiB；浏览器还要模拟当年的 ARM 处理器，冷启动通常需要数分钟。<a
+                  href="#apps"
+                  >等待时可以先看应用档案。</a
+                >
+              </p>
+              <button id="online-boot" class="pill primary" type="button">
+                从魅族官网下载并启动
+              </button>
+              <div class="cache-row">
+                <label
+                  ><input id="retain-firmware" type="checkbox" checked />
+                  在本浏览器保留已验证的固件（约 107 MiB，下次免下载）</label
+                ><button id="remove-firmware" type="button" hidden>
+                  清除缓存
+                </button>
+              </div>
+              <progress
+                id="download-progress"
+                max="1"
+                value="0"
+                hidden
+                aria-label="固件下载进度"
+              ></progress>
+              <p>
+                也可以从
+                <a
+                  href="https://www.flyme.cn/firmwarelist-1.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Flyme 官网</a
+                >
+                下载后选择 ZIP 或 xip.bin。
+              </p>
+              <input
+                type="file"
+                id="pick-local"
+                accept=".zip,.bin,application/zip,application/octet-stream"
+                aria-label="选择本地官方固件"
+              />
+              <input
+                type="file"
+                id="rom"
+                hidden
+                accept=".bin,application/octet-stream"
+                aria-label="M8 原版固件"
+              />
+              <div class="actions">
+                <button id="boot" type="button" hidden disabled>冷启动</button
+                ><button id="stop" type="button" disabled>停止</button>
+              </div>
+              <p id="status" role="status">等待固件</p>
+              <dl>
+                <div>
+                  <dt>模拟时间</dt>
+                  <dd id="tick">—</dd>
+                </div>
+                <div>
+                  <dt>已等待</dt>
+                  <dd id="wall">—</dd>
+                </div>
+                <div>
+                  <dt>原生输出</dt>
+                  <dd id="lcd">—</dd>
+                </div>
+              </dl>
+              <div class="sectionLabel serve-label">来宾机内 HTTP</div>
+              <div class="service-actions" aria-label="M8 本地服务导航">
+                <button data-page="home" type="button" disabled>服务首页</button
+                ><button data-page="news" type="button" disabled>资讯</button>
+                <button data-page="calendar" type="button" disabled>日历</button
+                ><button data-page="help" type="button" disabled>帮助</button>
+              </div>
+              <button id="smoke" type="button">测试 ARM 与 MMU</button>
+              <p class="notes">
+                启动后停留在原版桌面。可以直接点屏幕，或按下屏幕下方有魅族标识的椭圆
+                M
+                键（Home）返回桌面。右侧「服务首页」会打开离线网页，不是手机桌面。仅支持单点；拖动、多指和公网未接入。
+              </p>
+              <details>
+                <summary>UART 与硬件日志</summary>
+                <pre id="console" aria-label="调试日志"></pre>
+              </details>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="section-wrap">
+      <div>
+        <strong>魅族 M8 · 再次点亮</strong>
+        <p>
+          独立数字保留实验，非魅族官方产品页。机身资料和图像授权见上方实机档案。
+        </p>
+      </div>
+      <nav aria-label="资料来源">
+        <a
+          href="https://www.flyme.cn/firmwarelist-1.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          >固件来源 ↗</a
+        ><a
+          href="https://museum.pocketlab.build/devices/meizu-m8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >硬件资料 ↗</a
+        ><a href="source/m8-emulator-source.tar.gz">模拟器源码与许可</a
+        ><a href="#top">回到顶部 ↑</a>
+      </nav>
+    </footer>
+  </body>
+</html>

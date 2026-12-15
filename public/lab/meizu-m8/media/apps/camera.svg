@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 278" width="438" height="278">
+ <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#967a58"/><stop offset="1" stop-color="#111219"/></linearGradient><pattern id="n" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="white" opacity=".09"/></pattern></defs>
+ <rect width="438" height="278" fill="url(#g)"/><rect width="438" height="278" fill="url(#n)"/>
+ <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="#fff" opacity=".9"><rect x="85" y="58" width="266" height="158" rx="24"/><circle cx="218" cy="137" r="59"/><circle cx="218" cy="137" r="40"/><circle cx="218" cy="137" r="16"/><path d="M100 101v-25h25m200 0h15v25m0 70v28h-19m-201 0h-20v-28"/></g>
+ <path d="M20 245h398" stroke="white" opacity=".23"/><text x="20" y="263" fill="#fff" opacity=".78" font-family="sans-serif" font-size="9" letter-spacing="1.15">M8 / CAMERA / AUTOFOCUS</text>
+ </svg>

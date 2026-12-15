@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 278" width="438" height="278">
+ <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#d97d52"/><stop offset="1" stop-color="#111219"/></linearGradient><pattern id="n" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="white" opacity=".09"/></pattern></defs>
+ <rect width="438" height="278" fill="url(#g)"/><rect width="438" height="278" fill="url(#n)"/>
+ <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="#fff" opacity=".9"><rect x="81" y="55" width="276" height="161" rx="8"/><circle cx="292" cy="94" r="19"/><path d="M85 194l86-84 52 50 44-37 86 72M102 231h234"/></g>
+ <path d="M20 245h398" stroke="white" opacity=".23"/><text x="20" y="263" fill="#fff" opacity=".78" font-family="sans-serif" font-size="9" letter-spacing="1.15">M8 / PHOTOS / SLIDESHOW</text>
+ </svg>
