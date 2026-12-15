@@ -1,0 +1,29 @@
+Meizu M8 digital preservation exhibit — image credits
+
+m8-2008.webp — bfishadow, 30 November 2008, “Meizu M8.jpg”, CC BY 2.0.
+Source: https://commons.wikimedia.org/wiki/File:Meizu_M8.jpg
+License: https://creativecommons.org/licenses/by/2.0/
+Changes: resized and re-encoded; photograph cropped for presentation in CSS.
+
+m8-2009.webp — Crimson05, 26 March 2009, “Meizu m8 wikipedia.jpg”, public domain.
+Source: https://commons.wikimedia.org/wiki/File:Meizu_m8_wikipedia.jpg
+Changes: re-encoded; photograph cropped for presentation in CSS.
+
+m8-front.webp — Ut tbkbob, “Meizu M8.png”, CC BY-SA 4.0.
+Source: https://commons.wikimedia.org/wiki/File:Meizu_M8.png
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: resized and re-encoded; this file remains CC BY-SA 4.0.
+The separately positioned screen artwork is not part of this file.
+
+m8-settings-real.webp and ../lcd.png — actual screens captured in our emulator
+for historical illustration, running official Meizu firmware. This project does
+not claim ownership of the original firmware/interface, or redistribute the ROM.
+
+shanghai-bridge-2009.webp — Camphora, 5 June 2009, “Minpu II Bridge.jpg”, CC BY-SA 4.0.
+Source: https://commons.wikimedia.org/wiki/File:Minpu_II_Bridge.jpg
+License: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: resized and re-encoded; this file remains CC BY-SA 4.0.
+
+shanghai-station-2009.webp — Camphora, 9 July 2009, “Xinzhuang Station 2.jpg”, public domain.
+Source: https://commons.wikimedia.org/wiki/File:Xinzhuang_Station_2.jpg
+Changes: re-encoded.

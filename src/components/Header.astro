@@ -98,6 +98,11 @@ const isActive = (path: string) => {
             {t.nav.about}
           </a>
         </li>
+        <li class="col-span-2">
+          <a href="/lab/meizu-m8/" data-astro-reload>
+            {locale.toLowerCase().startsWith("zh") ? "魅族 M8" : "Meizu M8"}
+          </a>
+        </li>
         {
           features.showArchives && (
             <li class="col-span-2">
