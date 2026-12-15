@@ -764,21 +764,41 @@
               <div class="sectionLabel">本机文件，不上传</div>
               <h2>本地体验台</h2>
               <p>
-                固件由魅族官方网站直接下载到浏览器。首次要下载约 76
-                MiB；浏览器还要模拟当年的 ARM 处理器，冷启动通常需要数分钟。<a
+                首次使用要从魅族官网下载约 76 MiB
+                固件，再完整启动原版系统，可能需要数分钟。再次在同一浏览器使用时，已验证的固件可以免下载；有可用的本机桌面快照才会进入快速恢复。<a
                   href="#apps"
                   >等待时可以先看应用档案。</a
                 >
               </p>
               <button id="online-boot" class="pill primary" type="button">
-                从魅族官网下载并启动
+                启动 / 恢复本机桌面
               </button>
+              <button
+                id="cold-boot-online"
+                class="pill"
+                type="button"
+                aria-describedby="cold-boot-note"
+              >
+                从头启动
+              </button>
+              <p class="hint" id="cold-boot-note">
+                从头启动不读取或覆盖桌面快照，仍可复用已校验的固件缓存。
+              </p>
+              <p class="hint" id="startup-route" hidden></p>
               <div class="cache-row">
                 <label
                   ><input id="retain-firmware" type="checkbox" checked />
                   在本浏览器保留已验证的固件（约 107 MiB，下次免下载）</label
                 ><button id="remove-firmware" type="button" hidden>
                   清除缓存
+                </button>
+              </div>
+              <div class="cache-row">
+                <label
+                  ><input id="retain-checkpoint" type="checkbox" checked />
+                  在本浏览器保留原版桌面快照，下次快速启动（不保存使用记录）</label
+                ><button id="remove-checkpoint" type="button">
+                  清除启动快照
                 </button>
               </div>
               <progress
@@ -830,10 +850,17 @@
                   <dd id="lcd">—</dd>
                 </div>
               </dl>
+              <p class="hint">
+                示例素材已放入原版系统：照片 →
+                图片册；音乐里有一首示例曲，模拟器暂不输出声音。原版视频播放尚未支持。
+              </p>
               <div class="sectionLabel serve-label">来宾机内 HTTP</div>
               <div class="service-actions" aria-label="M8 本地服务导航">
                 <button data-page="home" type="button" disabled>服务首页</button
                 ><button data-page="news" type="button" disabled>资讯</button>
+                <button data-page="blog" type="button" disabled>
+                  Opera 实时博客
+                </button>
                 <button data-page="calendar" type="button" disabled>日历</button
                 ><button data-page="help" type="button" disabled>帮助</button>
               </div>

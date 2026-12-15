@@ -318,6 +318,10 @@ export class M8Board {
   }
   timerExpire() {
     this.ticks++;
+    // Bound only explicitly scoped live Opera link navigation. Preserve armed
+    // interrupt delivery and keep the ordinary instruction budget otherwise.
+    if (this.liveLinkQuantum && this.pending.size === 0)
+      this.m._m8_setphase(this.ticklen - this.liveLinkQuantum);
     this.reg.set(0x7f006044, (this.reg.get(0x7f006044) || 0) | 0x200);
     if (this.vperiod && this.ticks % this.vperiod === 0) {
       if (

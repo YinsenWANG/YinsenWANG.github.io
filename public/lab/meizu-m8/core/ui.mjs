@@ -1,3 +1,4 @@
+import { clearCheckpoint } from "./checkpoint.mjs";
 import { DESKTOP_SHA } from "./proof.mjs";
 const $ = id => document.getElementById(id);
 const device = $("screen"),
@@ -5,11 +6,46 @@ const device = $("screen"),
   log = $("console"),
   menu = [...document.querySelectorAll("[data-page]")];
 const deviceHome = $("device-home");
+const keepCheckpoint = $("retain-checkpoint"),
+  removeCheckpoint = $("remove-checkpoint");
+async function clearLocalStartup() {
+  try {
+    await clearCheckpoint();
+    $("status").textContent = "已清除本机启动快照";
+  } catch {
+    $("status").textContent = "无法清除启动快照，请在浏览器设置中清除本站数据";
+  }
+}
+removeCheckpoint?.addEventListener("click", clearLocalStartup);
+const startupPreference = "m8.keepStartup";
+try {
+  if (keepCheckpoint && localStorage.getItem(startupPreference) === "off")
+    keepCheckpoint.checked = false;
+} catch {
+  /* storage unavailable */
+}
+keepCheckpoint?.addEventListener("change", () => {
+  try {
+    localStorage.setItem(
+      startupPreference,
+      keepCheckpoint.checked ? "on" : "off"
+    );
+  } catch {
+    /* honor the current control regardless */
+  }
+  if (!keepCheckpoint.checked) clearLocalStartup();
+});
+function freezeCheckpointControls(frozen) {
+  if (removeCheckpoint) removeCheckpoint.disabled = frozen;
+  if (keepCheckpoint) keepCheckpoint.disabled = frozen;
+}
 const labels = {
   home: "服务首页",
   news: "资讯",
   calendar: "日历",
   help: "帮助",
+  blog: "实时博客",
+  blogLatest: "博客摘要",
 };
 let worker = null,
   active = null,
@@ -88,6 +124,7 @@ async function draw(f) {
   }
 }
 function fail(text) {
+  freezeCheckpointControls(false);
   wstate.error = text;
   wstate.ready = false;
   $("status").textContent = text;
@@ -111,11 +148,40 @@ function handle({ data: d }) {
         ? "原版 Opera 正在打开" + labels[d.page]
         : "正在处理原版 M8 触摸";
       break;
+    case "checkpoint":
+      wstate.checkpoint = d;
+      break;
     case "desktop":
+      freezeCheckpointControls(false);
       wstate.desktopReady = d.info;
       wstate.ready = true;
       navButtons();
-      $("status").textContent = "原版桌面就绪 · 点击左侧屏幕操作";
+      if (wstate.startup) {
+        const { intentAt, firmwareSource, checkpointOffered } = wstate.startup;
+        wstate.startup.readyMessageMs = performance.now() - intentAt;
+        wstate.startup.actualMethod = d.info.method;
+        const labels = {
+          "firmware-cache": "本机固件缓存",
+          "official-download": "魅族官方下载",
+          "local-file": "所选本机文件",
+        };
+        const route = $("startup-route");
+        if (route) {
+          route.hidden = false;
+          route.textContent =
+            (labels[firmwareSource] || "已校验固件") +
+            " · " +
+            (d.info.method === "resumed"
+              ? "已通过本机桌面快照恢复"
+              : checkpointOffered
+                ? "无可用桌面快照，已完整启动原版系统"
+                : "已完整启动原版系统（未使用快照）");
+        }
+      }
+      $("status").textContent =
+        d.info.method === "resumed"
+          ? "已从本机快照恢复原版桌面 · 点击屏幕操作"
+          : "原版桌面就绪 · 点击屏幕操作";
       break;
     case "home":
       (wstate.homes ||= []).push(d.info);
@@ -156,9 +222,16 @@ function handle({ data: d }) {
       wstate.ready = true;
       active = d.info.page;
       navButtons();
-      $("status").textContent = d.info.paintProof
-        ? labels[active] + "已显示 · 来宾 HTTP 与画面已匹配"
-        : labels[active] + "已收到 HTTP · 画面待核验";
+      $("status").textContent = d.info.live
+        ? labels[active] + "已在原版 Opera 中打开"
+        : d.info.paintProof
+          ? labels[active] + "已显示 · 来宾 HTTP 与画面已匹配"
+          : labels[active] + "已收到 HTTP · 画面待核验";
+      break;
+    case "browse-error":
+      wstate.ready = true;
+      navButtons();
+      $("status").textContent = d.text;
       break;
     case "broken":
       fail(d.text);
@@ -240,6 +313,7 @@ $("rom").onchange = () => {
   $("boot").disabled = !$("rom").files.length || !$("stop").disabled;
 };
 $("stop").onclick = () => {
+  freezeCheckpointControls(false);
   worker?.terminate();
   worker = null;
   wstate.ready = false;
@@ -248,9 +322,21 @@ $("stop").onclick = () => {
   $("boot").disabled = !$("rom").files.length;
   $("status").textContent = "已手动停止，保留最后一帧";
 };
-$("boot").onclick = async () => {
-  const f = $("rom").files[0];
-  if (!f) return;
+// Keep the uploaded-File and the one-click loader entry points on the same
+// worker lifecycle. Passing an owned buffer avoids rebuilding a temporary
+// File and reading the entire firmware back out of it before transferring.
+export async function bootFirmware(
+  source,
+  {
+    startupPolicy = "auto",
+    firmwareSource = "local-file",
+    intentAt: requestedAt,
+  } = {}
+) {
+  const requestedPolicy = startupPolicy === "cold" ? "cold" : "auto";
+  const checkpointOffered =
+    requestedPolicy !== "cold" && !!keepCheckpoint?.checked;
+  const intentAt = Number(requestedAt) || performance.now();
   worker?.terminate();
   noFrame();
   active = null;
@@ -262,26 +348,34 @@ $("boot").onclick = async () => {
     ready: false,
     error: null,
     smoke: wstate.smoke,
+    startup: { intentAt, firmwareSource, requestedPolicy, checkpointOffered },
   };
   globalThis.m8State = wstate;
   navButtons();
+  freezeCheckpointControls(true);
   $("boot").disabled = true;
   $("stop").disabled = false;
   log.textContent = "";
   $("status").textContent = "读取本机固件";
   try {
-    const rom = await f.arrayBuffer();
-    if ($("stop").disabled) return;
-    worker = factory("M8 ARM1176 local service hub");
+    const current = (worker = factory("M8 ARM1176 local service hub"));
     worker.onmessage = handle;
     worker.onerror = e => {
       line(e.message);
       fail("Worker 启动失败");
     };
+    // The worker may load modules while a user's file is still being read.
+    const rom =
+      source instanceof ArrayBuffer ? source : await source.arrayBuffer();
+    if (worker !== current || $("stop").disabled) return;
     wstate.loaded = true;
-    worker.postMessage({ mode: "boot", rom }, [rom]);
+    current.postMessage({ mode: "boot", rom, fast: checkpointOffered }, [rom]);
   } catch (e) {
     line(String(e));
     fail(String(e));
   }
+}
+$("boot").onclick = () => {
+  const file = $("rom").files[0];
+  if (file) return bootFirmware(file);
 };
