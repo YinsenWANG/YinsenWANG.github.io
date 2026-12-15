@@ -51,6 +51,7 @@ function join(a, b) {
 }
 
 export function loopbackHub(b) {
+  const pages = { ...PAGES };
   let phase = "idle",
     tx = null,
     sp = 0,
@@ -136,7 +137,7 @@ export function loopbackHub(b) {
       return call("recv", [client, sp + 0x440, 1024, 0], receive);
     if (tx.passive && !tx.page) {
       const candidate = /^GET (\/[^ \r\n]+) HTTP\/1\.[01]$/.exec(head)?.[1];
-      const id = Object.keys(PAGES).find(id => PAGES[id].path === candidate);
+      const id = Object.keys(pages).find(id => pages[id].path === candidate);
       if (id) {
         tx.page = id;
         tx.target = candidate;
@@ -149,6 +150,7 @@ export function loopbackHub(b) {
     const ua = raw.split("\r\n").find(s => /^user-agent:/i.test(s)) || "";
     tx.requestMatched = ok;
     if (ok) {
+      tx.live = !!pages[tx.page].live;
       tx.getTick = b.ticks;
       tx.ua = ua;
       tx.receivedBytes = tx.request.length;
@@ -163,10 +165,10 @@ export function loopbackHub(b) {
       JSON.stringify(head),
       JSON.stringify(ua)
     );
-    const body = enc.encode(ok ? PAGES[tx.page].html : "Not Found.");
+    const body = enc.encode(ok ? pages[tx.page].html : "Not Found.");
     tx.response = join(
       enc.encode(
-        `HTTP/1.0 ${ok ? "200 OK" : "404 Not Found"}\r\nContent-Type: text/html; charset=us-ascii\r\nContent-Length: ${body.length}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n`
+        `HTTP/1.0 ${ok ? "200 OK" : "404 Not Found"}\r\nContent-Type: text/html; charset=${tx.live ? "utf-8" : "us-ascii"}\r\nContent-Length: ${body.length}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n`
       ),
       body
     );
@@ -311,7 +313,7 @@ export function loopbackHub(b) {
     if (!tx?.page || !browsers.has(b.cpr(2))) return;
     try {
       const s = b.zread(b.rr(1), 64);
-      if (!tx.titleTick && s === PAGES[tx.page].title) {
+      if (!tx.titleTick && s === pages[tx.page].title) {
         tx.titleTick = b.ticks;
         b.log("GUEST-TITLE", b.ticks, tx.seq, tx.page, s);
       }
@@ -375,6 +377,9 @@ export function loopbackHub(b) {
       }
     });
   return {
+    setBlogPages(entries) {
+      Object.assign(pages, entries);
+    },
     get current() {
       return tx;
     },
@@ -382,11 +387,11 @@ export function loopbackHub(b) {
       return phase === "idle";
     },
     begin(page, source) {
-      if (!Object.hasOwn(PAGES, page) || phase !== "idle") return null;
+      if (!Object.hasOwn(pages, page) || phase !== "idle") return null;
       const count = visits.get(page) || 0,
         n = ++serial;
       visits.set(page, count + 1);
-      const target = PAGES[page].path + (count ? `?visit=${n}` : "");
+      const target = pages[page].path + (count ? `?visit=${n}` : "");
       tx = {
         seq: n,
         page,

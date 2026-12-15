@@ -1,6 +1,7 @@
 /* M8 keyboard not yet implemented. Reproduce the native verified guest dummy
  * data disk, UART modulation, and minimal S3C6410 device behavior. */
 import { hex } from "./board.mjs";
+import { seedDemoMedia } from "./demo-media.mjs";
 const RAM = 0x50000000,
   END = 0x60000000;
 const E = new TextEncoder();
@@ -61,6 +62,7 @@ function diskImage(b, isrom) {
     p.setUint16(510, 0xaa55, true);
     for (const f of [s + 1, s + 1 + fs])
       x.set([0xf8, 0xff, 0xff, 0xff], f * 512);
+    seedDemoMedia(x, s, b.demoMedia);
   }
   return x;
 }
@@ -68,6 +70,7 @@ function disk(b, isrom, index, exports) {
   const name = isrom ? "SMFlash" : "FlashDisk",
     x = diskImage(b, isrom),
     sectors = x.length / 512;
+  if (!isrom) b.localFlash = x;
   b.log("VIRTUAL", name, sectors, "x 512");
   const call = (code, ip, isz, op, osz, ret) => {
     const out = (addr, data) => {
